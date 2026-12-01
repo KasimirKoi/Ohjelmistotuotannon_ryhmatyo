@@ -1,0 +1,38 @@
+/* Määritellään värimutttujat, joita käytetään sivulla.*/
+/* Tässä esimerkki HTML kurssin projektista jossa käytin värien määrittelyä */
+/*
+:root {
+    --primary: #1f3c4a;
+    --primary-dark: #102a36;
+    --accent: #f4a261;
+    --background: #f3f6f7;
+    --surface: #ffffff;
+    --text: #1d1d1f;
+    --muted: #4c5a66;
+    --border: #dfe7ec;
+    --border-strong: #6b7c88;
+    --content-width: 1100px;
+}
+*/    
+
+/* Yleiset tyylit */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+/*RIKUN TEKEMÄT RAKENTEET*/
+
+
+
+
+
+
+
+/*KASIMIRIN TEKEMÄT RAKENTEET*/
