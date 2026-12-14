@@ -136,7 +136,7 @@ Alapalkki: tumma tausta, keskitetty teksti ja keltainen yläreuna */
 
 /*RIKUN TEKEMÄT RAKENTEET*/
 
-
+/*Voit kopioda header ja footerin esim. index.html tiedostosta kaikille sivuille, jotta ulkoasu pysyy yhtenäisenä.*/
 
 
 
@@ -158,16 +158,29 @@ Iso avausosio: punainen liukuväri, keskitetty valkoinen teksti */
 }
 
 /* clamp(min, ihanne, max) pienentää otsikkoa pienellä näytöllä ja suurentaa isolla */
+/* clamp(min, ihanne, max) pienentää otsikkoa pienellä näytöllä ja suurentaa isolla */
 .hero h1 {
+    font-family: 'Oswald', Arial, sans-serif; /* kapea ja vahva otsikkofontti */
     font-size: clamp(2rem, 5vw, 3.2rem);
+    text-transform: uppercase;                /* isot kirjaimet */
+    letter-spacing: 2px;                      /* kirjainten väli */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); /* hento varjo */
     margin-bottom: 16px;
 }
 
+/* Keltainen korostus otsikon yhdelle sanalle (span class="highlight") */
+.hero .highlight {
+    color: var(--accent);
+}
+
+/* Johdantoteksti: rajattu leveys ja keskitetty (margin: auto vasemmalla ja oikealla) */
 /* Johdantoteksti: rajattu leveys ja keskitetty (margin: auto vasemmalla ja oikealla) */
 .hero p {
     max-width: 600px;
     margin: 0 auto 28px;
     font-size: 1.15rem;
+    letter-spacing: 0.3px;  /* hieman ilmavampi teksti */
+    opacity: 0.92;          /* hieman pehmeämpi kuin otsikko */
 }
 
 /* Etusivu: highlights */
@@ -251,4 +264,106 @@ Iso avausosio: punainen liukuväri, keskitetty valkoinen teksti */
 /* Viimeisen rivin alle ei viivaa */
 .opening-hours li:last-child {
     border-bottom: none;
+}
+
+
+/* CONTACT SIVU */
+
+/* Lomakeosio: sama sivusuuntainen keskitys kuin muilla osioilla.
+   Tässä rivi on omassa säännössään, joten yhteisiin tyyleihin ei tarvitse koskea. */
+.contact-form-section {
+    padding-block: 20px 70px;
+    padding-inline: max(20px, calc((100% - var(--content-width)) / 2));
+}
+
+/* Osion otsikko keskelle */
+.contact-form-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 24px;
+}
+
+/* Lomake: valkoinen laatikko, rajattu leveys ja keskitetty sivulle */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Yksi kenttä: label ja syöttökenttä allekkain, väli seuraavaan kenttään */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* Kaikki kentät samalla ulkoasulla.
+   font-family: inherit tuo sivun fontin myös kenttiin (selain käyttää oletuksena omaa). */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: var(--background);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+}
+
+/* Viestikenttää voi suurentaa vain pystysuunnassa, ettei se riko asettelua */
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Kentän ollessa valittuna: keltainen reunus ja heijastus, jotta näkee missä kirjoittaa */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(242, 177, 52, 0.4);
+}
+
+/* Lähetysnappi käyttää yhteistä .button-tyyliä.
+   Lomakkeessa nappi on <button>, joten sille pitää erikseen poistaa reuna
+   ja asettaa kursori sekä fontti. */
+.contact-form .button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Lomakkeen hover-tilassa tausta on valkoinen ja lomakkeen tausta muuttuu keltaiseksi, 
+jotta nappi erottuu paremmin. */
+.contact-form .button:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* Kapeilla näytöillä lomakkeen täyte pienemmäksi */
+@media (max-width: 600px) {
+    .contact-form {
+        padding: 20px;
+    }
+}
+
+/* Aukioloaikalista: ei luettelomerkkejä ja väli listan ja puhelinnumeron väliin */
+.opening-hours ul {
+    list-style: none;
+    margin-bottom: 20px; /* väli listan ja puhelinnumeron väliin */
 }
