@@ -1,30 +1,137 @@
-/* Määritellään värimutttujat, joita käytetään sivulla.*/
-/* Tässä esimerkki HTML kurssin projektista jossa käytin värien määrittelyä */
-/*
 :root {
-    --primary: #1f3c4a;
-    --primary-dark: #102a36;
-    --accent: #f4a261;
-    --background: #f3f6f7;
-    --surface: #ffffff;
-    --text: #1d1d1f;
-    --muted: #4c5a66;
-    --border: #dfe7ec;
-    --border-strong: #6b7c88;
-    --content-width: 1100px;
-}
-*/    
+    --primary: #7a1f1f;        /* pääväri: tummanpunainen (header, otsikot) */
+    --primary-dark: #4f1212;   /* tummempi pääväri: tummanpunainen (footer, hover) */
+    --accent: #f2b134;         /* korostusväri: keltainen (nappien tausta, korostukset) */
+    --background: #faf5ec;     /* taustaväri: vaalea beige (sivun tausta) */
+    --surface: #ffffff;        /* pinta: valkoinen (korttien tausta) */
+    --text: #2a2220;           /* tekstiväri: tummanruskea (yleinen teksti) */
+    --muted: #5e5149;          /* himmennetty teksti: harmahtavan ruskea (sivuteksti) */
+    --border: #e6dccb;         /* reunus: vaalea beige (korttien ja info-laatikkojen reunukset) */
+    --border-strong: #8a7a68;  /* vahvempi reunus: tummanruskea (korttien ja info-laatikkojen vahvemmat reunukset) */
+    --content-width: 1100px;     /* sisältöleveys: maksimi leveys sivun sisällölle */
+}  
 
 /* Yleiset tyylit */
+
+/* Nollataan selaimen oletusmarginaalit ja -täytteet.
+   box-sizing: border-box laskee padding ja border mukaan elementin leveyteen. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Koko sivun perusasetukset: fontti, värit ja riviväli */
 body {
     font-family: Arial, sans-serif;
-    padding: 20px;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* Linkit perivät ympäröivän tekstin värin (ei selaimen oletussinistä) */
+a {
+    color: inherit;
+}
+
+/* Otsikoille tiiviimpi riviväli kuin leipätekstille */
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+/* Sivun sisältö keskitetään content-widthin mukaan, tausta ulottuu reunasta reunaan.
+Sivuille jää vähintään 20px tilaa, ja leveällä näytöllä sisältö pysyy 1100px leveänä. */
+.site-header,
+.hero,
+.highlights,
+.info,
+.site-footer {
+    padding-inline: max(20px, calc((100% - var(--content-width)) / 2));
+}
+
+/* Header (yhteinen kaikille sivuille) 
+Yläpalkki: logo vasemmalla ja navigaatio oikealla.
+flex-wrap antaa osien siirtyä allekkain kapealla näytöllä. */
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-block: 16px;
+    background-color: var(--primary);
+    color: #fff;
+    border-bottom: 4px solid var(--accent);
+}
+
+/* Logo (ravintolan nimi) linkkinä etusivulle */
+.logo a {
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* Navigaatiolinkit vierekkäin ilman luettelomerkkejä */
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+/* Yksittäinen navigaatiolinkki: padding tekee klikattavasta alueesta isomman */
+.main-nav a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Linkin päällä oleva hiiri ja nykyinen sivu (class="active") korostetaan keltaisella */
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: var(--accent);
+    color: var(--primary-dark);
+}
+
+/* Nappi (yhteinen kaikille sivuille) */
+.button {
+    display: inline-block;
+    padding: 14px 32px;
+    background-color: var(--accent);
+    color: var(--primary-dark);
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+/* Nappi hover: tausta valkoiseksi ja nappi nousee hieman ylöspäin */
+.button:hover {
+    background-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Footer (yhteinen kaikille sivuille) 
+Alapalkki: tumma tausta, keskitetty teksti ja keltainen yläreuna */
+.site-footer {
+    padding-block: 30px;
+    text-align: center;
+    background-color: var(--primary-dark);
+    color: #fff;
+    border-top: 4px solid var(--accent);
+}
+
+/* Pieni väli footerin tekstirivien väliin */
+.site-footer p {
+    margin-bottom: 6px;
+}
+
+/* Sähköpostilinkki näkyy keltaisena tummalla taustalla */
+.site-footer a {
+    color: var(--accent);
 }
 
 /*RIKUN TEKEMÄT RAKENTEET*/
@@ -35,4 +142,113 @@ body {
 
 
 
+
+
+
+
+
 /*KASIMIRIN TEKEMÄT RAKENTEET*/
+/* Etusivu: hero 
+Iso avausosio: punainen liukuväri, keskitetty valkoinen teksti */
+.hero {
+    padding-block: 90px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+}
+
+/* clamp(min, ihanne, max) pienentää otsikkoa pienellä näytöllä ja suurentaa isolla */
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 16px;
+}
+
+/* Johdantoteksti: rajattu leveys ja keskitetty (margin: auto vasemmalla ja oikealla) */
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    font-size: 1.15rem;
+}
+
+/* Etusivu: highlights */
+/* Korttien ruudukko: mahtuu niin monta 260px+ leveää saraketta kuin tilaa on.
+   Kapealla näytöllä kortit menevät automaattisesti allekkain. */
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding-block: 60px;
+}
+
+/* Otsikko venytetään koko ruudukon levyiseksi (kaikki sarakkeet) */
+.highlights h2 {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+/* Yksittäinen kortti: valkoinen tausta, keltainen yläreuna ja kevyt varjo */
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Kortin otsikko ja teksti */
+.card h3 {
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.card p {
+    color: var(--muted);
+}
+
+/* Etusivu: aukioloajat ja sijainti */
+/* Kaksi laatikkoa vierekkäin; kapealla näytöllä allekkain */
+.info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding-block: 50px 70px;
+}
+
+/* Molemmille laatikoille sama ulkoasu */
+.opening-hours,
+.location {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+}
+
+/* Laatikoiden otsikot ja tekstit */
+.info h2 {
+    margin-bottom: 14px;
+    color: var(--primary);
+}
+
+.info p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+/* Aukioloaikalista ilman pallukoita; jokaisen rivin alla ohut viiva */
+.opening-hours ul {
+    list-style: none;
+}
+
+.opening-hours li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+}
+
+/* Viimeisen rivin alle ei viivaa */
+.opening-hours li:last-child {
+    border-bottom: none;
+}
