@@ -136,7 +136,8 @@ Alapalkki: tumma tausta, keskitetty teksti ja keltainen yläreuna */
 
 /*RIKUN TEKEMÄT RAKENTEET*/
 
-/*Voit kopioda header ja footerin esim. index.html tiedostosta kaikille sivuille, jotta ulkoasu pysyy yhtenäisenä.*/
+/*Voit kopioda header ja footerin esim. index.html tiedostosta kaikille sivuille, 
+jotta ulkoasu pysyy yhtenäisenä.*/
 
 
 
@@ -158,7 +159,6 @@ Iso avausosio: punainen liukuväri, keskitetty valkoinen teksti */
 }
 
 /* clamp(min, ihanne, max) pienentää otsikkoa pienellä näytöllä ja suurentaa isolla */
-/* clamp(min, ihanne, max) pienentää otsikkoa pienellä näytöllä ja suurentaa isolla */
 .hero h1 {
     font-family: 'Oswald', Arial, sans-serif; /* kapea ja vahva otsikkofontti */
     font-size: clamp(2rem, 5vw, 3.2rem);
@@ -173,7 +173,7 @@ Iso avausosio: punainen liukuväri, keskitetty valkoinen teksti */
     color: var(--accent);
 }
 
-/* Johdantoteksti: rajattu leveys ja keskitetty (margin: auto vasemmalla ja oikealla) */
+
 /* Johdantoteksti: rajattu leveys ja keskitetty (margin: auto vasemmalla ja oikealla) */
 .hero p {
     max-width: 600px;
@@ -366,4 +366,22 @@ jotta nappi erottuu paremmin. */
 .opening-hours ul {
     list-style: none;
     margin-bottom: 20px; /* väli listan ja puhelinnumeron väliin */
+}
+
+/* Kiitosviesti piilossa, kunnes osoitteessa on #thanks (lomake lähetetty) */
+.thank-you {
+    display: none;
+    max-width: 700px;
+    margin: 0 auto 24px;
+    padding: 16px 20px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-dark);
+    background-color: var(--accent);
+    border-radius: 8px;
+}
+
+/* :target tarkoittaa elementtiä, johon osoitteen #-osa viittaa */
+.thank-you:target {
+    display: block;
 }
